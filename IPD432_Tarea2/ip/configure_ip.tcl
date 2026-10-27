@@ -1,0 +1,5 @@
+create_ip -name clk_wiz -vendor xilinx.com -library ip -module_name clk_wiz_sys
+set_property -dict [list CONFIG.PRIM_IN_FREQ {100.000} CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {100.000} CONFIG.USE_LOCKED {true} CONFIG.USE_RESET {true} CONFIG.RESET_TYPE {ACTIVE_HIGH}] [get_ips clk_wiz_sys]
+create_ip -name blk_mem_gen -vendor xilinx.com -library ip -module_name vector_bram
+set_property -dict [list CONFIG.Memory_Type {True_Dual_Port_RAM} CONFIG.Write_Width_A {11} CONFIG.Read_Width_A {11} CONFIG.Write_Depth_A {1024} CONFIG.Write_Width_B {11} CONFIG.Read_Width_B {11} CONFIG.Enable_A {Use_ENA_Pin} CONFIG.Enable_B {Use_ENB_Pin} CONFIG.Register_PortA_Output_of_Memory_Primitives {false} CONFIG.Register_PortB_Output_of_Memory_Primitives {false} CONFIG.Register_PortA_Output_of_Memory_Core {false} CONFIG.Register_PortB_Output_of_Memory_Core {false} CONFIG.Use_RSTA_Pin {false} CONFIG.Use_RSTB_Pin {false} CONFIG.Operating_Mode_A {WRITE_FIRST} CONFIG.Operating_Mode_B {READ_FIRST}] [get_ips vector_bram]
+generate_target all [get_ips]
